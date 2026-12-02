@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX RUSH — 3 Trek, 6 Mobil, 5 Lap</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800" aria-label="APEX RUSH: balap arcade top-down, 3 trek, 6 mobil, 5 lap"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-top-left" class="hud-box">
+      <div class="hud-big"><span id="hud-lap">LAP 1/5</span></div>
+      <div class="hud-sub"><span id="hud-pos">POS 8/8</span> &nbsp;·&nbsp; <span id="hud-gap">+0.00s</span></div>
+      <div class="hud-sub" id="hud-track">TELUK SENJA</div>
+    </div>
+    <div id="hud-top-center" class="hud-box">
+      <div class="hud-title">APEX RUSH</div>
+      <div class="hud-sub"><span id="hud-time">0:00.00</span> &nbsp;·&nbsp; BEST <span id="hud-best">--:--.--</span></div>
+      <div id="hud-toast" class="hud-toast"></div>
+    </div>
+    <div id="hud-top-right" class="hud-box">
+      <div class="hud-big"><span id="hud-speed">0</span> <span class="hud-unit">km/h</span></div>
+      <div class="hud-sub"><span id="hud-car">FALCON GT</span> &nbsp;·&nbsp; <span id="hud-tyre">BAN SOFT</span></div>
+      <div class="hud-sub" id="hud-gear">GIGI 1</div>
+    </div>
+    <div id="hud-bottom-left" class="hud-box">
+      <div class="meter-row"><span class="meter-label">NITRO</span><div class="meter"><div id="nitro-fill" class="meter-fill nitro"></div></div><span id="nitro-pct" class="meter-pct">0%</span></div>
+      <div class="meter-row"><span class="meter-label">DRIFT</span><div class="meter"><div id="drift-fill" class="meter-fill drift"></div></div><span id="drift-pct" class="meter-pct">0%</span></div>
+      <div class="hud-sub hud-tip">TIP: REM AWAL DI TIKUNGAN = KELUAR LEBIH CEPAT</div>
+    </div>
+    <div id="hud-bottom-right" class="hud-box">
+      <canvas id="minimap" width="220" height="150"></canvas>
+      <div class="hud-sub" id="hud-minimap-label">PETA TREK — 8 PEMBALAP</div>
+    </div>
+    <div id="hud-center"><div id="hud-banner"></div></div>
+  </div>
+
+  <div id="menu">
+    <h1>APEX RUSH</h1>
+    <p class="tagline">3 TREK &nbsp;·&nbsp; 6 MOBIL &nbsp;·&nbsp; 5 LAP &nbsp;·&nbsp; 8 PEMBALAP &nbsp;·&nbsp; NITRO + DRIFT + SLIPSTREAM</p>
+    <div class="menu-cols">
+      <div class="menu-col">
+        <h2>1 · PILIH TREK</h2>
+        <div id="track-list"></div>
+      </div>
+      <div class="menu-col">
+        <h2>2 · PILIH MOBIL — GARAGE</h2>
+        <div id="car-list"></div>
+        <div id="car-stats" class="car-stats"></div>
+      </div>
+    </div>
+    <div class="menu-systems">
+      <span>REM AWAL: bonus keluar tikungan</span><span>DRIFT: isi NITRO</span><span>SLIPSTREAM: di belakang lawan = +kecepatan</span><span>BAN: SOFT cepat / MEDIUM awet</span>
+    </div>
+    <button id="start-btn">▶ &nbsp;MULAI BALAPAN — 5 LAP</button>
+    <p class="controls">KONTROL: ↑/W gas &nbsp;·&nbsp; ↓/S rem &nbsp;·&nbsp; ←/→ belok &nbsp;·&nbsp; SPACE nitro &nbsp;·&nbsp; R restart &nbsp;·&nbsp; M menu</p>
+  </div>
+
+  <div id="results" class="hidden">
+    <h2 id="results-title">HASIL BALAPAN</h2>
+    <div id="results-table"></div>
+    <button id="again-btn">BALAPAN LAGI</button>
+    <button id="menu-btn">GANTI TREK / MOBIL</button>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
